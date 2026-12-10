@@ -1,0 +1,308 @@
+schema_version: 1
+source_repository: https://github.com/wilbertheinen/Moby-Dick
+default_preview_template: generic-email-start
+
+license:
+  id: MIT
+  name: MIT License
+  notice: Copyright (c) 2026 Wilbert Heinen
+  file: catalog/LICENSE
+  scope: Only the entries and source files listed in this manifest.
+  exclusions:
+    - Third-party images, fonts, and other remote assets are not covered.
+
+review_defaults:
+  client_compatibility:
+    status: not_tested
+    tests: []
+  accessibility:
+    status: not_audited
+    notes: []
+
+entries:
+  - id: generic-email-start
+    type: template
+    name: Generieke e-mail-starttemplate
+    description: Volledige generieke HTML-e-mailbasis met resets, responsive utilities en clientgerichte styles. Deze template is ook de preview-shell voor de objectfragmenten.
+    category: Starttemplate
+    tags: [template, responsive, dark-mode, outlook, gmail]
+    variants:
+      - id: default
+        name: Generiek
+        source: start.html
+    fallbacks:
+      - scenario: Lege starttemplate
+        behavior: De template bevat zelf geen zichtbare componentinhoud; gebruik een objectfragment om een e-mailbody samen te stellen.
+    notes:
+      - De bron bevat een preview-invoegpunt dat alleen door de catalogusgenerator wordt vervangen.
+
+  - id: object-01-image-content-card
+    type: component
+    name: Afbeelding met contentkaart
+    description: Brede afbeelding boven een contentkaart met kop, tekst en CTA.
+    category: Contentkaart
+    tags: [image, card, text, button, single-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object01.html
+    fallbacks:
+      - scenario: Afbeelding ontbreekt
+        behavior: Kop, tekst en CTA blijven als HTML-inhoud beschikbaar.
+
+  - id: object-02-image-only
+    type: component
+    name: Brede afbeelding
+    description: Losse brede, responsieve afbeelding zonder tekstuele content.
+    category: Afbeelding
+    tags: [image, banner, single-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object02.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: Er is geen tekstuele fallback; de afbeelding heeft lege alt-tekst en is alleen geschikt als decoratieve inhoud.
+
+  - id: object-03-text-card
+    type: component
+    name: Tekstkaart met CTA
+    description: Contentkaart met kop, tekst en button zonder afbeelding.
+    category: Contentkaart
+    tags: [text, card, button, single-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object03.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: De component bevat geen afbeeldingen; tekst en CTA blijven beschikbaar.
+
+  - id: object-04-inline-image
+    type: component
+    name: Tekst met inline afbeelding
+    description: Tekstblok met een afbeelding die links of rechts naast de tekst wordt uitgelijnd.
+    category: Tekst en afbeelding
+    tags: [image, text, inline, float]
+    variants:
+      - id: image-left
+        name: Afbeelding links
+        source: object04a.html
+      - id: image-right
+        name: Afbeelding rechts
+        source: object04b.html
+    fallbacks:
+      - scenario: Afbeelding ontbreekt
+        behavior: De tekst en CTA blijven beschikbaar.
+
+  - id: object-05-split-image-wide
+    type: component
+    name: Brede afbeelding naast tekst
+    description: Twee kolommen met een afbeelding van circa 400 px en een tekstkolom van circa 200 px.
+    category: Gesplitste kolommen
+    tags: [image, text, two-column, responsive, rtl-variant]
+    variants:
+      - id: image-first
+        name: Afbeelding eerst
+        source: object05a.html
+      - id: text-first
+        name: Tekst eerst
+        source: object05b.html
+    fallbacks:
+      - scenario: Afbeelding ontbreekt
+        behavior: Kop, tekst en CTA blijven als HTML-inhoud beschikbaar.
+
+  - id: object-06-split-image-narrow
+    type: component
+    name: Smalle afbeelding naast tekst
+    description: Twee kolommen met een afbeelding van circa 200 px en een tekstkolom van circa 400 px.
+    category: Gesplitste kolommen
+    tags: [image, text, two-column, responsive, rtl-variant]
+    variants:
+      - id: image-first
+        name: Afbeelding eerst
+        source: object06a.html
+      - id: text-first
+        name: Tekst eerst
+        source: object06b.html
+    fallbacks:
+      - scenario: Afbeelding ontbreekt
+        behavior: Kop, tekst en CTA blijven als HTML-inhoud beschikbaar.
+
+  - id: object-07-split-equal
+    type: component
+    name: Gelijke afbeelding- en tekstkolommen
+    description: Twee even brede kolommen met afbeelding, tekst en CTA.
+    category: Gesplitste kolommen
+    tags: [image, text, two-column, responsive, rtl-variant]
+    variants:
+      - id: image-first
+        name: Afbeelding eerst
+        source: object07a.html
+      - id: text-first
+        name: Tekst eerst
+        source: object07b.html
+    fallbacks:
+      - scenario: Afbeelding ontbreekt
+        behavior: Kop, tekst en CTA blijven als HTML-inhoud beschikbaar.
+
+  - id: object-08-two-image-cards
+    type: component
+    name: Twee afbeeldingkaarten
+    description: Twee responsieve kolommen met afbeelding, kop, tekst en CTA.
+    category: Kaarten
+    tags: [image, card, text, button, two-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object08.html
+    fallbacks:
+      - scenario: Afbeeldingen ontbreken
+        behavior: De koppen, teksten en CTA's blijven beschikbaar.
+
+  - id: object-09-two-images
+    type: component
+    name: Twee afbeeldingen naast elkaar
+    description: Twee responsieve afbeeldingskolommen zonder tekstuele content.
+    category: Afbeelding
+    tags: [image, gallery, two-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object09.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: Er is geen tekstuele fallback; de afbeeldingen hebben lege alt-tekst.
+
+  - id: object-10-two-text-cards
+    type: component
+    name: Twee tekstkaarten
+    description: Twee responsieve tekstkolommen met kop, tekst en CTA.
+    category: Kaarten
+    tags: [text, card, button, two-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object10.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: De component bevat geen afbeeldingen; tekst en CTA's blijven beschikbaar.
+
+  - id: object-11-three-image-cards
+    type: component
+    name: Drie afbeeldingkaarten
+    description: Drie responsieve kolommen met afbeelding, kop, tekst en CTA.
+    category: Kaarten
+    tags: [image, card, text, button, three-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object11.html
+    fallbacks:
+      - scenario: Afbeeldingen ontbreken
+        behavior: De koppen, teksten en CTA's blijven beschikbaar.
+
+  - id: object-12-three-images
+    type: component
+    name: Drie afbeeldingen naast elkaar
+    description: Drie responsieve afbeeldingskolommen zonder tekstuele content.
+    category: Afbeelding
+    tags: [image, gallery, three-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object12.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: Er is geen tekstuele fallback; de afbeeldingen hebben lege alt-tekst.
+
+  - id: object-13-three-text-cards
+    type: component
+    name: Drie tekstkaarten
+    description: Drie responsieve tekstkolommen met kop, tekst en CTA.
+    category: Kaarten
+    tags: [text, card, button, three-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object13.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: De component bevat geen afbeeldingen; tekst en CTA's blijven beschikbaar.
+
+  - id: object-14-four-image-cards
+    type: component
+    name: Vier afbeeldingkaarten
+    description: Vier responsieve kolommen met afbeelding, kop, tekst en CTA.
+    category: Kaarten
+    tags: [image, card, text, button, four-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object14.html
+    fallbacks:
+      - scenario: Afbeeldingen ontbreken
+        behavior: De koppen, teksten en CTA's blijven beschikbaar.
+
+  - id: object-15-four-images
+    type: component
+    name: Vier afbeeldingen naast elkaar
+    description: Vier responsieve afbeeldingskolommen zonder tekstuele content.
+    category: Afbeelding
+    tags: [image, gallery, four-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object15.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: Er is geen tekstuele fallback; de afbeeldingen hebben lege alt-tekst.
+
+  - id: object-16-four-text-cards
+    type: component
+    name: Vier tekstkaarten
+    description: Vier responsieve tekstkolommen met kop, tekst en CTA.
+    category: Kaarten
+    tags: [text, card, button, four-column]
+    variants:
+      - id: default
+        name: Standaard
+        source: object16.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: De component bevat geen afbeeldingen; tekst en CTA's blijven beschikbaar.
+
+  - id: object-17-two-images-asymmetric
+    type: component
+    name: Twee afbeeldingen in ongelijke kolommen
+    description: Twee responsieve afbeeldingen met een verhouding van circa 200/400 px.
+    category: Afbeelding
+    tags: [image, gallery, two-column, responsive, rtl-variant]
+    variants:
+      - id: narrow-first
+        name: Smalle afbeelding eerst
+        source: object17a.html
+      - id: wide-first
+        name: Brede afbeelding eerst
+        source: object17b.html
+    fallbacks:
+      - scenario: Afbeeldingen uitgeschakeld
+        behavior: Er is geen tekstuele fallback; de afbeeldingen hebben lege alt-tekst.
+
+  - id: object-18-background-hero
+    type: component
+    name: Achtergrondafbeelding met content
+    description: Brede hero met achtergrondafbeelding, kop, tekst en CTA; de varianten gebruiken verschillende Outlook/VML-constructies.
+    category: Hero
+    tags: [background-image, hero, button, vml, outlook-classic]
+    variants:
+      - id: vml-rect
+        name: VML-rect achtergrond
+        source: object18a.html
+      - id: vml-image
+        name: VML-image achtergrond
+        source: object18b.html
+    fallbacks:
+      - scenario: Achtergrondafbeelding ontbreekt
+        behavior: De fallbackkleur en tekstuele content blijven aanwezig.
+
