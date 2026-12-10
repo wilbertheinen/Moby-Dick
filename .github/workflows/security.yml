@@ -1,0 +1,23 @@
+name: Check Moby-Dick source security
+
+'on':
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Moby-Dick
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Check source and catalog HTML
+        run: python3 scripts/check_source_security.py . --catalog
+
+      - name: Check workflow permissions and action pins
+        run: ruby scripts/check_workflow_security.rb .github/workflows

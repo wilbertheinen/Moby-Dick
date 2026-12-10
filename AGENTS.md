@@ -56,8 +56,32 @@
 
 ## Build, tests en controle
 
-- Er is momenteel geen aangetroffen package-manifest, buildscript, testconfiguratie of geautomatiseerde HTML-/e-mailclienttest.
+- Draai de geautomatiseerde bron-, catalogus- en workflowcontroles hieronder. Voor daadwerkelijke e-mailclientrendering geldt de handmatige testprocedure.
 - Installeer geen tooling alleen om een kleine wijziging te valideren. Controleer gewijzigde HTML en templatecommentaren zorgvuldig; valideer fragments in de bedoelde starttemplate of via de Deployteq-rendering als dat relevant en beschikbaar is.
 - Voor renderingafhankelijke wijzigingen: test handmatig in de doelclients en noteer welke clients/versies zijn gecontroleerd. Zonder die test is de clientweergave niet geverifieerd.
 - Rapporteer controles afzonderlijk als statische codevalidatie, browserweergave of daadwerkelijke e-mailclientrendering; presenteer de ene categorie niet als bewijs voor een andere.
 - Beperk diffs tot de gevraagde bestanden en voer geen wijzigingen aan bestaande componenten uit wanneer alleen documentatie is gevraagd.
+
+## Security-by-design
+
+- Gebruik de catalogusbaseline van emailht.ml release 1.1, met Moby-Dick-revisie `8f09d9658710224942d184cbed40e1dec2b14414`, als minimale beveiligingsgrens. Beoordeel nieuwe bronnen, dynamische invoer, bestemming en toegangsrechten vooraf. Gebruik de [security-engineer-skill](.agents/skills/security-engineer/SKILL.md) voor taken die deze grenzen raken.
+- Behandel HTML-fragmenten, templatewaarden en gegenereerde e-mails als onbetrouwbare invoer bij browserweergave. Behoud e-mailcompatibele HTML en CSS. Beperk in de publieke catalogus actieve inhoud, formulieren, automatische navigatie en externe resources. De browserintegratie in emailht.ml moet ook bij rechtstreeks openen de lege iframe-sandbox, beperkende CSP en referrerbeperking behouden. Laat bestaande CSS-interactie en de statische fallbacks werken.
+- Neem alleen afgesproken HTTPS-resources op in catalogusvoorbeelden. Controleer afbeeldings-, font- en CSS-URL's, ook in Outlook-conditionals en VML. Laat tracking en persoonlijke identifiers buiten demonstraties. Beoordeel toevoegingen aan toegestane bestemmingen samen met de beheerder van de publicatieconfiguratie.
+- Gebruik uitsluitend fictieve gegevens en placeholders in templates, bestanden en metadata. Houd echte Deployteq-waarden, persoonsgegevens, credentials, tokens en API-sleutels buiten versiebeheer, netwerk-URL's en publicatie-artifacts. Rapporteer bij een ontdekking alleen pad en type en laat de eigenaar het geheim intrekken of roteren.
+- Beperk de catalogus tot de beoordeelde manifestset. `Interactive/`, `Other/` en platformspecifieke starttemplates vereisen een afzonderlijke beoordeling voordat ze publiek in de catalogus verschijnen. Geef bij overdracht de volledige beoordeelde Moby-Dick-commit door. Laat emailht.ml die pin via een beoordeelde diff bijwerken en controleer het volledige publicatie-artifact, inclusief bytegelijke downloads, veilige historische downloadroutes en ongewenste bestanden.
+- Geef CI expliciete leesrechten, sla checkoutcredentials niet op en leg externe Actions vast met een volledige commit-SHA. Beoordeel bron en versie van toekomstige tooling en scan lockfiles zodra er projectafhankelijkheden bijkomen.
+
+### Geautomatiseerde controles
+
+```sh
+python3 scripts/check_source_security.py . --catalog
+ruby scripts/check_workflow_security.rb .github/workflows
+```
+
+De workflow **Check Moby-Dick source security** draait deze controles bij pushes en pull requests. Deze controles installeren geen extra afhankelijkheden. De bronchecker en workflowchecker zijn gespiegeld in emailht.ml. Houd beide kopieën gelijk wanneer het beleid verandert. De secretscan herkent patronen in de actuele bronboom. Controleer bij vermoedelijke blootstelling ook de Git-historie en eerder gepubliceerde artifacts.
+
+## Definition of Done
+
+- Functie, e-mailclientcompatibiliteit waar relevant, toegankelijkheid en beveiliging zijn verplichte acceptatiecriteria voor iedere release. Leg geteste clients, browsercontroles, auditbevindingen en de volledige broncommit vast.
+- Bij wijzigingen aan catalogus-HTML, externe resources of interactieve patronen zijn de broncontroles en toepasselijke regressietests in de geïsoleerde emailht.ml-preview verplicht. Controleer sandbox, CSP, ongewenste requests, CSS-interactie, fallbacks en downloads in het definitieve artifact.
+- Los beveiligingsfouten op en verzamel bewijs voor kritieke controles vóór publicatie. Vraag de eigenaar om expliciete toestemming voor push, merge of publicatie.
