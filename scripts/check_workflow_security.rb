@@ -2,7 +2,7 @@
 
 require "yaml"
 
-WORKFLOW = "publish-email-component-library.yml"
+WORKFLOW = "publish-checked-pages.yml"
 SHA = /\A[0-9a-f]{40}\z/
 DEPLOY_CONDITION = "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'"
 BUILD_CHECKS = %w[reviewed-revision source-security workflow-security dependency-security build catalog artifact-security].freeze
